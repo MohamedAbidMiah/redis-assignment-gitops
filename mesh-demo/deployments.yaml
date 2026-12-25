@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mesh-demo-stable
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mesh-demo
+      version: stable
+  template:
+    metadata:
+      labels:
+        app: mesh-demo
+        version: stable
+      annotations:
+        sidecar.istio.io/inject: "true"
+    spec:
+      containers:
+        - name: python-api
+          image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/redis-fastapi/python-api:1.2.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: redis-cm
+            - secretRef:
+                name: redis-secret
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mesh-demo-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mesh-demo
+      version: canary
+  template:
+    metadata:
+      labels:
+        app: mesh-demo
+        version: canary
+      annotations:
+        sidecar.istio.io/inject: "true"
+    spec:
+      containers:
+        - name: python-api
+          image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/redis-fastapi/python-api:ci-7
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: redis-cm
+            - secretRef:
+                name: redis-secret
