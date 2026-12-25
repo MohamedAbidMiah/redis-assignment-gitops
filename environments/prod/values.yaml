@@ -1,0 +1,16 @@
+fastapi:
+  replicas: 3
+  image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/redis-fastapi/python-api:1.2.0
+  imagePullPolicy: IfNotPresent
+  probes:
+    enabled: true
+
+redis:
+  storage: 2Gi
+  storageClass: gp3
+
+ingress:
+  enabled: false
+  className: alb
+  host: ""
+  allowedCidrs: ""
