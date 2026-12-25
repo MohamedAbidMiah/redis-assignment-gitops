@@ -1,6 +1,6 @@
 fastapi:
   replicas: 2
-  image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/redis-fastapi/python-api:ci-6
+  image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/redis-fastapi/python-api:ci-7
   imagePullPolicy: IfNotPresent
   probes:
     enabled: true
